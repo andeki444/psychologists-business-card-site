@@ -236,8 +236,18 @@ a {
 }
 
 .header-contact {
+  padding-inline: .85rem;
+  border: 1px solid var(--gold-dark);
+  border-radius: 999px;
+  background-color: #F3E8CD;
   color: var(--ink);
   white-space: nowrap;
+}
+
+.header-links .header-contact:hover {
+  border-color: var(--focus);
+  background-color: #EFE2C1;
+  text-decoration: none;
 }
 
 .painted {
