@@ -588,6 +588,15 @@ a {
   transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
+.next-action {
+  padding-inline: 1.05rem;
+}
+
+.direction-icon {
+  flex: none;
+  color: var(--focus);
+}
+
 .primary-action > span {
   display: grid;
   flex: none;
@@ -1124,7 +1133,6 @@ a {
 
 .contact-links a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 .5rem;
   min-height: 3rem;
@@ -1139,7 +1147,6 @@ a {
 }
 
 .contact-label {
-  grid-column: 1 / -1;
   color: var(--muted);
   font-size: .875rem;
   font-weight: 600;
@@ -1240,11 +1247,7 @@ a {
   }
 
   .contact-links a:not(.contact-message) {
-    grid-template-columns: 5.25rem minmax(0, 1fr) auto;
-  }
-
-  .contact-label {
-    grid-column: auto;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
   }
 }
 
