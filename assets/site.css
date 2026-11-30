@@ -1149,6 +1149,12 @@ a {
   overflow-wrap: anywhere;
 }
 
+.contact-icon {
+  display: inline-block;
+  margin-inline-start: .2em;
+  vertical-align: -.23em;
+}
+
 .footer-bottom {
   margin-top: 1.5rem;
   padding-top: .85rem;
@@ -1233,7 +1239,7 @@ a {
     justify-self: start;
   }
 
-  .contact-links a {
+  .contact-links a:not(.contact-message) {
     grid-template-columns: 5.25rem minmax(0, 1fr) auto;
   }
 

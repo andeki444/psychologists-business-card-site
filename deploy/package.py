@@ -17,6 +17,8 @@ PUBLIC_FILES = (
     "assets/site.js",
     "assets/acrylic-wash.webp",
     "assets/brand-mark.svg",
+    "assets/telegram-mark.svg",
+    "assets/max-mark.svg",
     "assets/favicon.svg",
     "assets/graphite-hatch.svg",
     "assets/ink-corner.svg",
