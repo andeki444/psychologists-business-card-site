@@ -50,6 +50,57 @@ otherTopicText.addEventListener("input", updateReview);
 window.addEventListener("pageshow", updateReview);
 updateReview();
 
+const contactSection = document.getElementById("contact");
+const contactCard = contactSection.querySelector(".contact-card");
+let contactArrival;
+
+for (const link of document.querySelectorAll('a[href="#contact"]')) {
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    contactArrival?.abort();
+    const arrival = new AbortController();
+    contactArrival = arrival;
+    contactCard.classList.remove("contact-arrived");
+
+    let idleTimer;
+    const expiry = setTimeout(() => arrival.abort(), 2200);
+    arrival.signal.addEventListener("abort", () => {
+      clearTimeout(idleTimer);
+      clearTimeout(expiry);
+    }, { once: true });
+
+    function showAtDestination() {
+      if (arrival.signal.aborted) return false;
+
+      const root = document.scrollingElement;
+      const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const target = Math.min(root.scrollHeight - root.clientHeight, scrollY + contactSection.getBoundingClientRect().top - padding);
+      if (Math.abs(scrollY - target) > 2) return false;
+
+      arrival.abort();
+      contactCard.classList.add("contact-arrived");
+      return true;
+    }
+
+    if ("onscrollend" in document) {
+      document.addEventListener("scrollend", () => {
+        if (!showAtDestination()) arrival.abort();
+      }, { once: true, signal: arrival.signal });
+    } else {
+      document.addEventListener("scroll", () => {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          if (!showAtDestination()) arrival.abort();
+        }, 120);
+      }, { passive: true, signal: arrival.signal });
+    }
+
+    // The native anchor does not emit scrollend if the viewport does not move.
+    requestAnimationFrame(showAtDestination);
+  });
+}
+
 const paintedSections = document.querySelectorAll(".painted");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const threadStart = document.getElementById("thread-start");

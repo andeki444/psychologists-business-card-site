@@ -1034,6 +1034,8 @@ a {
 }
 
 .contact-card {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   padding: clamp(1.125rem, 3.8vw, 2.75rem);
   border: 1px solid var(--frame-line);
@@ -1055,20 +1057,61 @@ a {
   background-color: #F8EED8;
 }
 
+.contact-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 12% 0%, rgb(212 175 55 / 20%), transparent 74%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-arrival-frame {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-arrival-frame rect {
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  fill: none;
+  stroke: url("#thread-foil") var(--gold-dark);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.contact-arrived::before {
+  animation: contact-paper-wash 1.55s ease both;
+}
+
+@keyframes contact-paper-wash {
+  0%, 100% { opacity: 0; }
+  30%, 56% { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .contact:target .request-review:not([hidden])::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border: 1px solid var(--gold-dark);
-    border-radius: .5rem;
-    pointer-events: none;
-    animation: review-outline 850ms ease-out 150ms both;
+  .contact-arrived .contact-arrival-frame {
+    animation: contact-arrival-ink 1.55s ease both;
   }
 
-  @keyframes review-outline {
-    from { opacity: 1; }
-    to { opacity: 0; }
+  .contact-arrived .contact-arrival-frame rect {
+    animation: contact-arrival-thread .78s cubic-bezier(.25, .65, .25, 1) both;
+  }
+
+  @keyframes contact-arrival-ink {
+    0%, 100% { opacity: 0; }
+    8%, 62% { opacity: 1; }
+  }
+
+  @keyframes contact-arrival-thread {
+    to { stroke-dashoffset: 0; }
   }
 }
 
