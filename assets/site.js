@@ -96,7 +96,7 @@ for (const link of document.querySelectorAll('a[href="#contact"]')) {
       }, { passive: true, signal: arrival.signal });
     }
 
-    // The native anchor does not emit scrollend if the viewport does not move.
+    // Если страница уже на месте, scrollend не сработает.
     requestAnimationFrame(showAtDestination);
   });
 }
@@ -132,7 +132,6 @@ function updateThreadProgress(viewportTop, viewportHeight, atBottom) {
     } else if (readingPoint < heights[heights.length - 1]) {
       let low = 0;
       let high = heights.length - 1;
-      // Only the section containing the tip needs a partial stroke.
       while (high - low > 1) {
         const middle = Math.floor((low + high) / 2);
         if (heights[middle] < readingPoint) {
@@ -240,6 +239,7 @@ function layoutThread() {
 
   setThreadInk(stops, startY, endY);
   threadGuide.setAttribute("d", route);
+  // Делим нить на участки, чтобы при прокрутке обновлять только её кончик.
   const paths = routes.map(partRoute => {
     const path = document.createElementNS(svgNamespace, "path");
     path.setAttribute("d", partRoute);
