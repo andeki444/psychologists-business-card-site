@@ -1304,6 +1304,13 @@ a {
   }
 }
 
+@media (min-width: 48rem) and (min-height: 38rem) {
+  .faq-intro {
+    position: sticky;
+    inset-block-start: clamp(1rem, 5vh, 3.75rem);
+  }
+}
+
 @media (min-width: 64rem) {
   :root {
     --muted: #504F57;
